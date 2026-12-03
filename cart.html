@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cart | Ember &amp; Clay</title>
+<meta name="description" content="Review the pieces in your cart.">
+<meta name="theme-color" content="#f7f2ea">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/tracking.js"></script>
+<!-- ADOBE TAGS EMBED (Phase 2): paste your Development embed code here, AFTER tracking.js -->
+<!-- <script src="//assets.adobedtm.com/launch-XXXXXXXX-development.min.js" async></script> -->
+<script src="js/products.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="cart">
+<a class="skip" href="#main">Skip to content</a>
+<div class="sample-note">Sample website by <a href="https://perform.digital" target="_blank" rel="noopener">perform.digital</a>, used for paid marketing and media training.</div>
+<div class="announce">Free shipping on orders over ₹2,500 · Every piece is made by hand, so no two are alike</div>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html" aria-label="Ember and Clay, home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#b4532f"/><path d="M27 14h10v6c8 2 13 9 13 17 0 9-8 15-18 15s-18-6-18-15c0-8 5-15 13-17z" fill="#f7f1e8"/><path d="M32 30c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z" fill="#b4532f"/></svg><span>Ember <em>&amp;</em> Clay</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="shop.html">Shop all</a></li>
+        <li><a href="shop.html?cat=drinkware">Drinkware</a></li>
+        <li><a href="shop.html?cat=tableware">Tableware</a></li>
+        <li><a href="shop.html?cat=decor">Decor</a></li>
+        <li><a href="about.html">Our studio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href="cart.html" data-cart-link aria-label="Cart"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="i open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <div class="container">
+      <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Cart</li></ol></nav>
+      <h1>Your cart</h1>
+      <p id="cart-sub" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="cart-layout" id="cart-layout" hidden>
+      <ul class="cart-items" id="cart-items" aria-label="Items in your cart"></ul>
+      <aside class="summary" aria-labelledby="sum-title">
+        <h2 id="sum-title">Order summary</h2>
+        <div class="ship-meter">
+          <span id="ship-msg"></span>
+          <div class="meter" aria-hidden="true"><span id="ship-bar"></span></div>
+        </div>
+        <dl>
+          <dt>Subtotal</dt><dd id="sum-sub"></dd>
+          <dt>Shipping</dt><dd id="sum-ship"></dd>
+          <dt class="total">Total</dt><dd class="total" id="sum-total"></dd>
+        </dl>
+        <button class="btn btn-accent btn-block" type="button" id="checkout">Checkout <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="fine">Prices include GST. Sample checkout: this places a test order and no payment is taken.</p>
+      </aside>
+    </div>
+
+    <div class="empty" id="cart-empty" hidden>
+      <img src="images/products/ember-mug-oat.svg" alt="" width="800" height="800">
+      <h2 class="h-mid">Your cart is empty</h2>
+      <p>Our bestsellers are a good place to start, or browse everything on the shelves.</p>
+      <a class="btn btn-accent" href="shop.html">Start shopping <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="suggest-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Before you go</span>
+          <h2 id="suggest-title">Pairs well with</h2>
+        </div>
+      </div>
+      <div class="product-grid" id="cart-suggest"></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Ember and Clay, home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#b4532f"/><path d="M27 14h10v6c8 2 13 9 13 17 0 9-8 15-18 15s-18-6-18-15c0-8 5-15 13-17z" fill="#f7f1e8"/><path d="M32 30c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z" fill="#b4532f"/></svg><span>Ember <em>&amp;</em> Clay</span></a>
+        <p>Handmade stoneware for slow mornings and long dinners, thrown, glazed and fired in small batches in our Bengaluru studio.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">Shop all</a></li>
+          <li><a href="shop.html?cat=drinkware">Drinkware</a></li>
+          <li><a href="shop.html?cat=tableware">Tableware</a></li>
+          <li><a href="shop.html?cat=decor">Decor</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="about.html#faq">Shipping and returns</a></li>
+          <li><a href="about.html#faq">Care guide</a></li>
+          <li><a href="about.html#contact">Contact us</a></li>
+          <li><a href="cart.html">Your cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="about.html#process">How we make it</a></li>
+          <li><a href="about.html#glazes">Glaze library</a></li>
+          <li><a href="about.html#contact">Visit us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Ember &amp; Clay is a sample website by <a href="https://perform.digital" target="_blank" rel="noopener">perform.digital</a>, used for paid marketing and media training. No real orders are taken.</span>
+      <span>All prices in INR, including GST</span>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

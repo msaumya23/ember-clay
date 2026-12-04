@@ -297,10 +297,10 @@
     function render(updateUrl) {
       const list = S.products.filter((p) => cat === 'all' || p.category === cat).sort(SORTS[sort]);
       grid.innerHTML = list.map(card).join('');
-      listEvent(c ? c.name : 'Shop all', cat === 'all' ? 'shop_all' : cat, list);
       $('#result-count').textContent = `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`;
 
       const c = S.categories[cat];
+      listEvent(c ? c.name : 'Shop all', cat === 'all' ? 'shop_all' : cat, list);
       $('#shop-title').textContent = c ? c.name : 'Shop all';
       $('#shop-blurb').textContent = c ? c.blurb : S.allBlurb;
       $('#crumb-current').textContent = c ? c.name : 'Shop all';
